@@ -58,18 +58,24 @@ Private scans need Chrome's built-in model. On a profile without it, the app say
 5. Tests: `npm test` for the logic suite, and `npm run test:rules` for the Firestore security rules on the local emulator (needs Java 21 or newer).
 6. Deploy: `npm run build && npx -y firebase-tools@latest deploy --only hosting,firestore:rules --project smallprint-scout`.
 
+## Screenshots
+
+| Input & honest AI status | Editable Redaction Gate (`5 items masked`) |
+|---|---|
+| ![Input screen with sample contract loaded](docs/screenshots/01-input-screen.png) | ![Redaction gate masking PII while keeping prices and deadlines](docs/screenshots/02-redaction-gate.png) |
+
 ## Chrome extension
 
-The side-panel extension lives in [`extension/`](extension); load it from `chrome://extensions` (Developer mode → Load unpacked). To package it for Devpost or the Chrome Web Store, run `npm run zip:extension`, which writes `smallprint-scout-extension-v<version>.zip` at the repo root with `manifest.json` at the zip top level.
+The side-panel extension (`v0.1.4`) lives in [`extension/`](extension). Download [`smallprint-scout-extension-v0.1.4.zip`](https://github.com/BZcreativ/smallprint-scout/releases/tag/v0.1.4) from GitHub Releases (or load `extension/` directly) via `chrome://extensions` → **Developer mode** → **Load unpacked**. To rebuild the archive locally from source, run `npm run zip:extension`, which writes `smallprint-scout-extension-v<version>.zip` at the repo root with `manifest.json` at the zip top level.
 
 ## Testing instructions for judges
 
 1. **Hosted app:** open <https://smallprint-scout.web.app> in Chrome desktop 139 or newer and sign in with Google from the header.
-2. **On-device path:** if the model is not enabled yet, follow [Enable on-device AI](#enable-on-device-ai), then click **Enable private on-device AI** and wait for the download. Load Sample 1, choose **Private Scan**, and results arrive with the **On this device** badge. Keep the Network tab open while you do it: no request goes to Google for the scan.
-3. **Cloud path, no Gemini Nano needed:** in any browser, load a sample and choose **Scan with cloud (redacted)**. The redaction gate shows the exact text to be sent, with emails, phones, postcodes, account IDs and names masked and prices and notice periods intact. Approve it and the results carry the **Google Cloud (redacted text)** badge. This path works in Safari, Firefox, or Chrome without the flag.
-4. **Grounded research:** from the results, choose **Research Clause in Cloud** and pick UK or US guidance. The answer comes back in four Markdown sections with a sources list, and a run where the model did not search says so instead of inventing sources.
-5. **Chrome extension (`extension/`, v0.1.1):** load [`extension/`](extension) from `chrome://extensions` (Developer mode → Load unpacked) and open its side panel. Toggle **Auto-detect on this site** (opt-in via `optional_host_permissions`, EN/FR/DE/ES/IT heuristics) to spot and highlight consent popups, checkboxes, buttons, and policy links in a closed Shadow DOM overlay with zero host-DOM mutation. Click **Scan** on a Terms/Privacy link to fetch the full policy text into the side panel, click **Scan this page** (prefers open consent modals over background copy), or select a clause and right-click → **Scan selection**.
-6. **Evaluation suite:** on a machine with the on-device model, open `?eval=1` and click **Run the 12 cases on this device**. Target: at least 10 of 12 pass with at least 80% of quotes verified, recorded in [`docs/eval-log.md`](docs/eval-log.md).
+2. **On-device path:** if the model is not enabled yet, follow [Enable on-device AI](#enable-on-device-ai), then click **Enable private on-device AI** and wait for the download. Load Sample 1 (or click **Upload PDF** to extract PDF text 100% locally via `pdfjs-dist`), choose **Private Scan**, and results arrive with the **On this device** badge. Keep the Network tab open while you do it: no request goes to Google for the scan.
+3. **Cloud path, no Gemini Nano needed:** in any browser, load a sample or PDF and choose **Scan with cloud (redacted)**. The redaction gate shows the exact text to be sent, with emails, card numbers, phones, postcodes, account IDs and names masked and prices and notice periods intact. Approve it and the results carry the **Google Cloud (redacted text)** badge alongside a **Criticality meter**, **Show in text** quote highlight, and **Copy audit report**. This path works in Safari, Firefox, or Chrome without the flag.
+4. **Grounded research:** from the results, choose **Research in cloud** and pick UK or US guidance. The answer comes back in four Markdown sections with a sources list and Google Search suggestions, and a run where the model did not search says so instead of inventing sources.
+5. **Chrome extension (`extension/`, v0.1.4):** download the [v0.1.4 extension zip](https://github.com/BZcreativ/smallprint-scout/releases/tag/v0.1.4) or load [`extension/`](extension) from `chrome://extensions` (Developer mode → Load unpacked) and open its side panel. Toggle **Auto-detect on this site** (opt-in via `optional_host_permissions`, EN/FR/DE/ES/IT heuristics) to spot and highlight consent popups, checkboxes, buttons, and policy links in a closed Shadow DOM overlay with zero host-DOM mutation. Click **Scan** on a Terms/Privacy HTML or PDF link to fetch and extract the full policy text into the side panel, click **Scan this page** (prefers open consent modals over background copy), or select a clause and right-click → **Scan selection**.
+6. **Evaluation suite:** open `?eval=1` and click **Run the 12 cases on this device** (Nano-enabled Chrome) or **Run the 12 cases in cloud (redacted)**. Target: at least 10 of 12 pass with at least 80% of quotes verified, recorded in [`docs/eval-log.md`](docs/eval-log.md).
 
 ## Built during the submission period (11–30 Nov 2026)
 
@@ -88,6 +94,7 @@ Everything in this repository was written during the hackathon submission period
 - [Implementation plan](docs/plans/2026-11-16-smallprint-scout.md): task-by-task build plan, with the review amendments that override the spec
 - [Demo script](docs/demo-script.md): the 2:50 walkthrough, beat by beat
 - [Evaluation log](docs/eval-log.md): the 12-case suite, the target and the recorded runs
+- [Devpost submission copy](docs/devpost-submission.md): ready-to-paste Devpost form fields, story and judge instructions
 - [Team plan](TEAM_PLAN.md): who does what, the schedule and the checklists
 
 ## Licence
