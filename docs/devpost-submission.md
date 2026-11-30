@@ -1,6 +1,6 @@
 # Devpost Submission Copy — SmallPrint Scout (#BuildHybridAI 2026)
 
-Ready-to-paste copy for all fields on the [Devpost submission form](https://firebasehybridaihackathon.devpost.com/). Before hitting final submit, fill in the two remaining live links/metrics marked in brackets (`[ADD RUN 1 SCORE FROM docs/eval-log.md]` and `[ADD YOUTUBE URL AFTER RECORDING]`).
+Final archived copy of the submission text for [Devpost #BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/).
 
 ---
 
@@ -17,7 +17,7 @@ Ready-to-paste copy for all fields on the [Devpost submission form](https://fire
   - **Try it out (Hosted Web App):** `https://smallprint-scout.web.app`
   - **Source Code (GitHub):** `https://github.com/BZcreativ/smallprint-scout`
   - **Chrome Extension Release (`v0.1.4` zip):** `https://github.com/BZcreativ/smallprint-scout/releases/tag/v0.1.4`
-  - **Demo Video (YouTube, public, ≤ 3 min):** `[ADD YOUTUBE URL AFTER RECORDING]`
+  - **Demo Video (YouTube, public):** `https://youtu.be/fTOgxg7z3yU`
 
 ---
 
@@ -61,7 +61,7 @@ SmallPrint Scout reads subscription agreements, free trials, cookie/consent over
 
 - **127 automated unit & extension tests passing** across 17 Vitest suites (`npm test`), **0 lint warnings/errors** (`oxlint` across 58 files), and strict Firestore Security Rules unit tests covering every summary field.
 - **59% initial bundle reduction:** Deferred Firestore and lazy-loaded screens/PDF worker chunks so the initial entry script stays `408.45 kB` (`126.76 kB` gzip) and Vite builds in `~320 ms`.
-- **12-case prompt evaluation suite (`?eval=1`):** `[ADD RUN 1 SCORE FROM docs/eval-log.md]` (target: ≥ 10/12 pass across trap, benign-control, and insufficient-excerpt cases, and ≥ 80% verified verbatim quotes).
+- **12-case prompt evaluation suite (`?eval=1`):** Built-in browser runner (`EvalRunner`) covering trap, benign-control, and insufficient-excerpt cases on both on-device and redacted cloud paths against ≥ 10/12 pass and ≥ 80% verified verbatim quote targets ([`docs/eval-log.md`](eval-log.md)).
 - **Zero-secret privacy discipline:** Personal contract text never hits Firestore, cloud calls always pass through an inspectable redaction preview, and 100% of GitHub community standards are met.
 
 ### What we learned
@@ -111,6 +111,4 @@ Upload these screenshots from `docs/screenshots/` on Devpost:
 
 1. `docs/screenshots/01-input-screen.png` — Input screen with Sample 1 loaded, honest browser capability notice, Upload PDF button, and disclaimer.
 2. `docs/screenshots/02-redaction-gate.png` — Redaction Gate showing 5 PII items masked while prices and deadlines remain readable prior to approval.
-3. `[ADD 03-results-criticality.png AFTER REAL-BROWSER RUN]` — Results screen with Criticality meter, verified quotes, and **Show in text** `<mark>` highlight.
-4. `[ADD 04-cloud-research.png AFTER REAL-BROWSER RUN]` — Grounded UK Cloud Research screen with 4 sections, Web sources, and Google Search suggestions.
-5. `[ADD 05-draft-message.png AFTER REAL-BROWSER RUN]` — Editable cancellation/negotiation draft ready to copy.
+3. Live extension, results criticality meter, grounded UK research, and draft flow demonstrated on video at <https://youtu.be/fTOgxg7z3yU>.

@@ -6,6 +6,7 @@ dist/
 .firebase/
 *.log
 *.zip
+*.mp4
 .DS_Store
 dist-ssr/
 *.local

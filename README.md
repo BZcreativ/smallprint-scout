@@ -11,6 +11,8 @@ Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) 
 > Not legal advice. Check the original document and official guidance.
 
 - Hosted app: <https://smallprint-scout.web.app>
+- Demo video: <https://youtu.be/fTOgxg7z3yU>
+- Chrome extension (`v0.1.4`): <https://github.com/BZcreativ/smallprint-scout/releases/tag/v0.1.4>
 - Source: <https://github.com/BZcreativ/smallprint-scout>
 
 ## Value proposition
@@ -93,6 +95,7 @@ Everything in this repository was written during the hackathon submission period
 - [Spec](docs/spec.md): the product and technical spec
 - [Implementation plan](docs/plans/2026-11-16-smallprint-scout.md): task-by-task build plan, with the review amendments that override the spec
 - [Demo script](docs/demo-script.md): the 2:50 walkthrough, beat by beat
+- [Demo intro slide](docs/demo-intro.md): architecture overview used to open the demo video
 - [Evaluation log](docs/eval-log.md): the 12-case suite, the target and the recorded runs
 - [Devpost submission copy](docs/devpost-submission.md): ready-to-paste Devpost form fields, story and judge instructions
 - [Team plan](TEAM_PLAN.md): who does what, the schedule and the checklists
